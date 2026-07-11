@@ -6,6 +6,7 @@ import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.searchable.BestResultNotFound;
 import org.skypro.skyshop.searchable.SearchEngine;
 import org.skypro.skyshop.searchable.Searchable;
 
@@ -13,17 +14,16 @@ import org.skypro.skyshop.searchable.Searchable;
 
 
 public class App {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws BestResultNotFound {
         ProductBasket productbasket = new ProductBasket();
         SearchEngine engine = new SearchEngine(5);
 
-        Product product1 = new SimpleProduct("яблоко", 50);
+        Product product1 = new SimpleProduct("Яблоко ", 50);
         Product product2 = new SimpleProduct("персик", 80);
         FixPriceProduct product3 = new FixPriceProduct("помидор");
         Product product4 = new SimpleProduct("авокадо", 95);
-        // Product product5= new SimpleProduct("лук", 20);
-        DiscountedProduct product5 = new DiscountedProduct("dicounted лук", 20, 10);
-        // Product product6 = new Product("jjj", 77);
+        DiscountedProduct product5 = new DiscountedProduct("dicounted лук", 10, 10);
+
         engine.add(new Article("как выбрать Овощи", "Смотри витрину"));
         engine.add(new Article("как выбрать арбуз", "Смотри витрину"));
         engine.add(new SimpleProduct("яблоко", 50));
@@ -49,9 +49,9 @@ public class App {
         productbasket.printBasket();
         System.out.println("Поиск 'яблоко'");
         Searchable[] results = engine.search("яблоко");
-        int count =0;
-        for (Searchable item:results){
-            if(item !=null){
+        int count = 0;
+        for (Searchable item : results) {
+            if (item != null) {
                 System.out.println(item.getStringRepresentation());
                 count++;
             }
@@ -60,17 +60,54 @@ public class App {
         System.out.println("Поиск 'арбуз'");
         Searchable[] results1 = engine.search("арбуз");
 
-        for (Searchable item:results1){
-            if(item !=null){
+        for (Searchable item : results1) {
+            if (item != null) {
                 System.out.println(item.getStringRepresentation());
                 count++;
             }
         }
+        try {
+            Product incorrect1 = new SimpleProduct(" ", 50);
+
+        } catch (IllegalAccessError | Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            Product incorrect2 = new SimpleProduct("персик ", 0);
+
+        } catch (IllegalAccessError | Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            DiscountedProduct incorrect3 = new DiscountedProduct("dicounted лук", 0, 10);
+
+        } catch (IllegalAccessError | Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            DiscountedProduct incorrect3 = new DiscountedProduct("dicounted лук", 10, 120);
+
+        } catch (IllegalAccessError | Exception e) {
+            System.out.println(e.getMessage());
+        }
+        System.out.println("Поиск лучшего совпадения");
+        try{
+        Searchable mostly = engine.findMostlyMatch("ар");
+            System.out.println("Найдено " + mostly.getStringRepresentation());
+        }catch (BestResultNotFound e){
+            System.out.println("Ничего не найдено");
+        System.out.println(e.getMessage());
 
 
-            }
+            System.out.println(count);
 
         }
+    }
+}
+
+
+
+
 
 
 
