@@ -1,45 +1,54 @@
 package org.skypro.skyshop.searchable;
 
-public class SearchEngine {
-    private final Searchable[] items;
+import java.util.LinkedList;
+import java.util.List;
 
+public class SearchEngine {
+   /// private final Searchable[] items;
+private  final LinkedList<Searchable> items;
     private int currentindex = 0;
 
     public SearchEngine(int size) {
 
-        this.items = new Searchable[size];
+       // this.items = new Searchable[size];
+        this.items = new LinkedList<>();
     }
 
 
 
-    public Searchable[] search(String searchTherm) {
-        Searchable[] results = new Searchable[5];
-        int resultindex = 0;
+    public List<Searchable> search(String searchTherm) {
+       //Searchable[] results = new Searchable[5];
+        LinkedList<Searchable> results = new LinkedList<>();
+       // int resultindex = 0;
         for (Searchable item : items) {
             if (item != null && item.getSearchTerm().toLowerCase().contains(searchTherm.toLowerCase())) {
-                results[resultindex] = item;
-                resultindex++;
-
-                if (resultindex >= 5) {
-                    break;
-                }
+               // results.set(resultindex, item);
+               // resultindex++;
+               // System.out.println(item.getStringRepresentation());
+results.add(item);
+              //  if (resultindex >= 5) {
+               //     break;
+              //  }
             }
+
         }
-return results;
+
+        return results;
     }
     public void  add(Searchable searchable) {
-        if (currentindex < items.length) {
-            items[currentindex] = searchable;
-            currentindex++;
-        }
+       // if (currentindex < items.size()) {
+           // items.set(currentindex, searchable);
+          //  currentindex++;
+       // }
+        items.add(searchable);
     }
     public  Searchable findMostlyMatch(String search) throws BestResultNotFound {
         Searchable mostlyitem =null;
-        int maxOccurences = -1;
+        int maxOccurences = 0;
 
         for (Searchable item : items){
             if (item != null){
-                String text = item.getSearchTerm();
+               // String text = item.getSearchTerm();
 
                 int count = countOccurences(item.getSearchTerm(),search);
 
