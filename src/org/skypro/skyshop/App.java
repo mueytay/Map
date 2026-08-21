@@ -107,6 +107,7 @@ public class App {
 
             System.out.println(results.size());
 
+
         }
         System.out.println("Удаленные продукты");
         List<Product>removed1 = productbasket.removeProductsByName("Яблоко ");
