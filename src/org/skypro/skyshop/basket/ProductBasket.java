@@ -52,6 +52,7 @@ public class ProductBasket {
                     System.out.println(product.getName() + ":" + product.getPrice());
                     if (product.isSpecial()) {
                         specialProductCount++;
+
                     }
                 }
             }

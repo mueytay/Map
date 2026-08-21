@@ -13,6 +13,7 @@ public final class Article implements Searchable {
         this.title = title;
         this.text = text;
 
+
     }
     public String getTitle(){
         return title;

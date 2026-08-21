@@ -8,6 +8,7 @@ public class DiscountedProduct extends Product {
         super(name);
     }
 
+
     public DiscountedProduct(String name, double basePrice, int discount) {
         super(name);
         if (basePrice <= 0) {
