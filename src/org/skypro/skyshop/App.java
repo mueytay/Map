@@ -11,6 +11,7 @@ import org.skypro.skyshop.searchable.SearchEngine;
 import org.skypro.skyshop.searchable.Searchable;
 
 import java.util.List;
+import java.util.Map;
 
 
 public class App {
@@ -47,22 +48,29 @@ public class App {
         productbasket.clean();
         productbasket.printBasket();
         System.out.println("Поиск 'персик'");
-       List<Searchable>  results = engine.search("персик");
-        for (Searchable item : results) {
-            if (item != null) {
-                System.out.println(item.getStringRepresentation());
+      // List<Searchable>  results = engine.search("персик");
+       // for (Searchable item : results) {
+       //     if (item != null) {
+              //  System.out.println(item.getStringRepresentation());
 
-            }
+           // }
+      //  }
+        Map<String,Searchable> results=engine.search("персик");
+        for(Searchable item:results.values()){
+            System.out.println(item.getStringRepresentation());
         }
-
         System.out.println("Поиск 'арбуз'");
-        List<Searchable> results1 = engine.search("арбуз");
+       // List<Searchable> results1 = engine.search("арбуз");
 
-        for (Searchable item : results1) {
-            if (item != null) {
-                System.out.println(item.getStringRepresentation());
+     //   for (Searchable item : results1) {
+        ///    if (item != null) {
+          //      System.out.println(item.getStringRepresentation());
 
-            }
+          //  }
+     //   }
+        Map<String,Searchable> results1=engine.search("арбуз");
+        for(Searchable item:results1.values()){
+            System.out.println(item.getStringRepresentation());
         }
         try {
             Product incorrect1 = new SimpleProduct(" ", 50);
